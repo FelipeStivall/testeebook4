@@ -1,0 +1,13 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  # Vite 5 requires Node >=18. If Netlify uses an older runtime, builds fail.
+  NODE_VERSION = "18"
+
+[[redirects]]
+  # SPA fallback (React Router): send all routes to index.html
+  from = "/*"
+  to = "/index.html"
+  status = 200
